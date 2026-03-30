@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Diamond Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="click-sound" src="salah.mp3" preload="auto"></audio>
+
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<div id="sidebar">
+    <div class="sidebar-header">
+        <span class="sidebar-title">القائمة</span>
+        <span class="close-sidebar" onclick="toggleSidebar()">×</span>
+    </div>
+    <div class="sidebar-content">
+        <div class="sidebar-section">
+            <p class="section-label">تواصل معنا</p>
+            <button class="mc-btn blue" onclick="window.open('https://www.facebook.com/share/1aAWonyMLs/')">صفحتنا على فيسبوك</button>
+        </div>
+        <div class="sidebar-section">
+            <p class="section-label">تطبيقات مشهورة</p>
+            <button class="mc-btn blue" onclick="window.open('https://minecraft-bedrock-library.netlify.app/?fbclid=IwZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPMjc1MjU0NjkyNTk4Mjc5AAEepDhL0X7e_74ALIn9oj6Z7TbyO86rINYPJIP5jkkR_lNOedQIjfhzKMpVaNA_aem_BtYOIjnI4MLZbArdHPZmHQ')">  مكتبة ماين كرافت للاصدارات</button>
+        </div>
+        
+        <div class="sidebar-section">
+    <p class="section-label"></p>
+    <button id="green-btn" class="mc-btn" style="background: #2ecc71;">تطبيق crafting hub</button>
+</div>
+        
+       <div class="sidebar-section">
+    <p class="section-label">عن التطبيق</p>
+    <button id="about-app-btn" class="mc-btn" style="background: #e67e22;" onclick="toggleAbout()">لمحة عن التطبيق</button>
+</div>
+
+<div id="about-popup" class="mc-popup-overlay" onclick="toggleAbout(event)">
+    <div class="mc-popup-box" onclick="event.stopPropagation()">
+        <span class="mc-close-x" onclick="toggleAbout()">×</span>
+        <h2 class="mc-popup-title">📖 إرشادات Diamond Hub</h2>
+        <div class="mc-popup-content">
+            <p>• اختر القسم الذي تريده (Mods, Maps, Skins).</p>
+            <p>• اضغط على أي عنصر لرؤية التفاصيل الكاملة.</p>
+            <p>• استخدم زر "تنزيل" للحصول على الملف مباشرة.</p>
+            <p>• تأكد من تشغيل الإنترنت لتحديث القائمة.</p>
+            <hr style="border: 1px solid #555; margin: 10px 0;">
+            <p style="font-size: 12px; color: #3498db;">إصدار التطبيق: 1.0.0 | برمجة ﹾ٭ﹾ٭ﺂلہٰٰﹻﹻﹻ٭ٰ۫ﹻﹻز ﻋﯿٰٰﹻﹻ٭ٰ۫ﹻٰ۫ﹻﹻمٰٰ۪۪۫۫ﹾ٭ﹾ٭</p>
+        </div>
+        <button class="mc-btn blue" style="margin-top: 15px;" onclick="toggleAbout()">فهمت ذلك!</button>
+    </div>
+</div>
+        
+<div id="music-toggle" class="music-btn off" onclick="toggleMusic()">
+    <i class="fas fa-music"></i>
+    <span id="music-text">موسيقى: متوقفة</span>
+</div>
+
+<audio id="mc-music" loop>
+    <source src="mc-music.mp3" type="audio/mpeg">
+</audio>
+        
+        <div class="sidebar-section">
+            <p class="section-label">معلومات</p>
+            <div class="info-box">
+                Diamond Hub v1.0<br>
+                تطبيق مخصص لعشاق ماين كرافت العرب.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="legendary-gold-btn" onclick="toggleAllianceBoard()">
+    <div class="gold-btn-content">
+        <span class="gold-icon">👑</span> <span class="gold-text">التحالف</span>
+    </div>
+    <div class="gold-btn-shadow"></div> </div>
+
+<div id="no-internet">
+    <div class="offline-box">
+        <div class="offline-icon">📡❌</div>
+        <h2>ليس هناك اتصال بالشبكة</h2>
+        <p>يرجى التحقق من الإنترنت وحاول مجدداً</p>
+        <button class="mc-btn blue" onclick="location.reload()">إعادة المحاولة</button>
+    </div>
+</div>
+
+
+<div id="splash">
+    <div class="splash-content">
+        <img src="1.png" alt="Logo" class="pulsing-logo">
+        <h1 class="logo-text"><span class="diamond">Diamond</span> Hub</h1>
+    </div>
+</div>
+
+<div class="fixed-background"></div>
+
+<div id="main">
+    <div class="fixed-header-container">
+        <div class="menu-btn" onclick="toggleSidebar()">
+            <span></span><span></span><span></span>
+        </div>
+
+        <h1 class="main-title"><span class="diamond">Diamond</span> Hub</h1>
+        <div class="header-grass"></div>
+        <div class="tabs">
+            <div class="tab" id="tab-skins" onclick="showTab('skins', this)"><img src="Sk.png" class="tab-img"><span>Skins</span></div>
+            <div class="tab" id="tab-mc" onclick="showTab('mc', this)"><img src="mi.jpg" class="tab-img"><span>MC</span></div>
+            <div class="tab" id="tab-maps" onclick="showTab('maps', this)"><img src="Ma.png" class="tab-img"><span>Maps</span></div>
+            <div class="tab active" id="tab-mods" onclick="showTab('mods', this)"><img src="Pi.png" class="tab-img"><span>Mods</span></div>
+        </div>
+        <div class="search-bar-container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="ابحث هنا..." oninput="filterSearch()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="scrollable-area">
+        <div id="mods" class="tab-content"><div id="mods-list" class="mods-container"></div></div>
+        <div id="maps" class="tab-content" style="display:none;"><div id="maps-list" class="mods-container"></div></div>
+        <div id="mc" class="tab-content" style="display:none;"><div id="mc-list" class="mods-container"></div></div>
+        <div id="skins" class="tab-content" style="display:none;"><div id="skins-list" class="mods-container"></div></div>
+    </div>
+
+<div id="custom-scrollbar-bg">
+    <div id="custom-scrollbar-thumb"></div>
+</div>
+
+</div>
+
+<div id="mod-detail" onclick="closeModDetailOutside(event)">
+    <div class="detail-box">
+        <span class="close-btn" onclick="closeModDetail()">✖</span>
+        <img id="mod-img" src="">
+        <h2 id="mod-name"></h2>
+        <p id="mod-desc"></p>
+        <button class="modal-download-btn" onclick="downloadMod()">تنزيل مباشر</button>
+    </div>
+</div>
+
+<div id="copy-toast" class="mc-toast">
+    <span class="toast-icon">✅</span>
+    <span class="toast-text">تم نسخ الأوامر بنجاح!</span>
+</div>
+
+<div id="legends-board" class="royal-board-overlay">
+    <div class="board-container">
+        <div class="royal-header">
+            <div class="close-circle" onclick="toggleAllianceBoard()">✕</div>
+            <h2 class="royal-title">قائمة كبار الداعمين</h2>
+            <div class="royal-line"></div>
+        </div>
+
+        <div class="royal-content">
+            
+            <div class="legend-card rank-1">
+                <div class="avatar-box">
+                    <img src="raba.jpg" alt="P" class="legend-img">
+                    <div class="rank-tag">1</div>
+                </div>
+                <div class="legend-info">
+                    <span class="name">Diamond Hub</span>
+                    <span class="tag">الداعم الأسطوري</span>
+                </div>
+                <a href="https://www.facebook.com/profile.php?id=100092406349931" class="royal-btn" target="_blank">متابعة</a>
+            </div>
+
+            <div class="legend-card rank-2">
+                <div class="avatar-box">
+                    <img src="Tido.jpg" alt="P" class="legend-img">
+                    <div class="rank-tag">2</div>
+                </div>
+                <div class="legend-info">
+                    <span class="name">TiDo</span>
+                    <span class="tag">خبير تطبيقات</span>
+                </div>
+               <a href="https://www.facebook.com/profile.php?id=61574194329309" class="royal-btn" target="_blank">متابعة</a>
+            </div>
+
+           <div class="legend-card rank-3">
+                <div class="avatar-box">
+                    <img src="Mak.jpg" alt="P" class="legend-img">
+                    <div class="rank-tag">3</div>
+                </div>
+                <div class="legend-info">
+                    <span class="name">مكتبة ماين كرافت</span>
+                    <span class="tag">اصدارات</span>
+                </div>
+               <a href="https://www.facebook.com/profile.php?id=61576211060362" class="royal-btn" target="_blank">متابعة</a>
+            </div>
+
+ <div class="legend-card rank-4">
+                <div class="avatar-box">
+                    <img src="moja.jpg" alt="P" class="legend-img">
+                    <div class="rank-tag">4</div>
+                </div>
+                <div class="legend-info">
+                    <span class="name">Mojang Stodios</span>
+                    <span class="tag">الداعم الاول</span>
+                </div>
+               <a href="https://www.facebook.com/profile.php?id=61583657827873" class="royal-btn" target="_blank">متابعة</a>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

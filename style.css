@@ -1,0 +1,670 @@
+/* 🔵 زر المنيو والقائمة الجانبية (إضافات جديدة) 🔵 */
+.menu-btn {
+    position: absolute; left: 15px; top: 15px;
+    width: 42px; height: 42px; background: #3498db;
+    border: 3px solid #000; border-radius: 8px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+    z-index: 105; cursor: pointer;
+}
+.menu-btn span { width: 22px; height: 4px; background: white; border-radius: 2px; }
+
+#sidebar {
+    position: fixed; top: 0; left: -280px; width: 260px; height: 100%;
+    background: #c6c6c6; border-right: 4px solid #000; z-index: 2000;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column;
+}
+#sidebar.active { left: 0; }
+#sidebar-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7); z-index: 1999;
+}
+.sidebar-header { background: #404040; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #000; }
+.sidebar-title { color: white; font-weight: bold; font-size: 20px; }
+.close-sidebar { color: #ff5555; font-size: 30px; cursor: pointer; font-weight: bold; }
+.sidebar-content { padding: 15px; overflow-y: auto; }
+.sidebar-section { margin-bottom: 20px; text-align: right; }
+.section-label { color: #333; font-weight: bold; margin-bottom: 8px; border-bottom: 2px solid #8b8b8b; padding-bottom: 3px; }
+
+/* أزرار ماين كرافت */
+.mc-btn {
+    width: 100%; padding: 12px; margin-bottom: 8px; border: 3px solid #000; color: white;
+    font-weight: bold; cursor: pointer; box-shadow: inset -4px -4px 0px rgba(0,0,0,0.2);
+}
+.mc-btn.blue { background: #3498db; }
+.mc-btn.gray { background: #7e7e7e; }
+.mc-btn:active { transform: scale(0.96); box-shadow: none; }
+.info-box { background: #8b8b8b; border: 2px solid #000; padding: 10px; color: white; font-size: 13px; text-align: center; }
+
+/* ------------------------------------------------ */
+/* كودك الأصلي كما هو مع إصلاح زر التنزيل فقط */
+html, body { 
+    margin: 0; padding: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+    background: transparent; color: white; 
+    overflow: hidden; overscroll-behavior-y: contain; 
+    -webkit-tap-highlight-color: transparent;
+}
+#splash {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #0f2027; display: flex; flex-direction: column; 
+    justify-content: center; align-items: center; z-index: 9999;
+    transition: opacity 0.8s ease-in-out;
+}
+.splash-content { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.pulsing-logo { width: 120px; display: block; margin: 0 auto; animation: logoPop 2s infinite ease-in-out; }
+@keyframes logoPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.logo-text { color: white; margin-top: 15px; font-size: 24px; }
+.diamond { color: #00e5ff; }
+.fixed-header-container { position: fixed; top: 0; width: 100%; z-index: 100; display: flex; flex-direction: column; align-items: center; background: transparent; padding-bottom: 10px; }
+.header-grass { width: 100%; height: 25px; background: url('grass_block.png') repeat-x; background-size: contain; margin-bottom: 5px; }
+.main-title { font-size: 35px; font-weight: 900; margin: 15px 0 5px 0; text-shadow: 3px 3px 0px #000; }
+.tabs { display: flex; gap: 10px; width: 94%; margin-bottom: 15px; }
+.tab { flex: 1; background: #2a2a2a; border-radius: 15px; padding: 12px 5px; display: flex; flex-direction: column; align-items: center; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.tab-img { width: 28px; height: 28px; margin-bottom: 6px; }
+.tab span { font-size: 12px; font-weight: bold; color: #aaa; }
+.tab.active { background: #5db35e !important; border: 1px solid #7ed97f; }
+.tab.active span { color: white; }
+.search-bar-container { width: 100%; display: flex; justify-content: center; }
+.search-wrapper { width: 92%; position: relative; }
+#searchInput { width: 100%; padding: 15px 15px 15px 45px; border-radius: 20px; border: none; background: white; color: #333; font-size: 15px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3); outline: none; box-sizing: border-box; }
+.search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #777; }
+
+.scrollable-area { 
+    position: absolute; 
+    top: 250px; 
+    /* قللنا المسافة تحت لـ 25px عشان ما يكون الفراغ كبير بزيادة */
+    bottom: 25px; 
+    width: 100%; 
+    overflow-y: auto; 
+    -webkit-overflow-scrolling: touch; 
+
+    /* القص الحاد (يخلي المودات تنقطع فوراً قبل الحواف) */
+    clip-path: inset(0% 0% 0% 0%); 
+}
+
+.mods-container { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px; 
+    /* مساحة داخلية في الأسفل لضمان ظهور آخر مود كامل قبل ما ينقص */
+    padding: 10px 15px 100px 15px; 
+}
+
+.mod-box { 
+    background: white; 
+    color: #333; 
+    border-radius: 20px; 
+    aspect-ratio: 1 / 1.15; 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden; 
+    border: 3px solid #000000; 
+    box-shadow: 0 10px 0px #000000; 
+    margin-bottom: 10px; 
+}
+
+.mod-img-container { width: 100%; height: 60%; }
+.mod-img-container img { width: 100%; height: 100%; object-fit: cover; }
+.mod-box h3 { font-size: 12px; margin: 8px 5px 2px; font-weight: bold; text-align: center; }
+.stars { color: #f1c40f; font-size: 10px; text-align: center; margin-bottom: 5px; }
+
+/* إخفاء شريط التمرير الافتراضي */
+.scrollable-area::-webkit-scrollbar {
+    display: none;
+} 
+
+/* إخفاء شريط التمرير الافتراضي المزعج ليبقى التصميم نظيفاً */
+.scrollable-area::-webkit-scrollbar {
+    display: none;
+} 
+
+/* 🛠️ تم إصلاح زر التنزيل هنا ليكون مستطيلاً وبإطار أسود 🛠️ */
+.download-btn { 
+    width: 85%; 
+    height: 40px;
+    background: #3498db; 
+    color: white; 
+    border: 3px solid #000; 
+    border-radius: 10px; 
+    font-weight: bold; 
+    margin: 0 auto 10px auto; 
+    font-size: 14px;
+    box-shadow: 0 4px 0px #000;
+    cursor: pointer;
+    display: block;
+}
+.download-btn:active { transform: translateY(2px); box-shadow: 0 2px 0px #000; }
+
+#mod-detail { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 5000; justify-content: center; align-items: center; }
+.detail-box { background: white; color: #333; width: 85%; max-width: 400px; padding: 25px; border-radius: 20px; text-align: center; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: scaleUp 0.3s ease-out; border: 4px solid #000; }
+@keyframes scaleUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.close-btn { position: absolute; top: 10px; right: 15px; font-size: 25px; cursor: pointer; color: #333; font-weight: bold; }
+#mod-img { width: 100%; max-height: 180px; object-fit: contain; border-radius: 15px; margin-bottom: 15px; margin-top: 10px;}
+#mod-name { font-size: 18px; margin: 5px 0; font-weight: bold; }
+#mod-desc { font-size: 13px; color: #666; margin: 10px 0; line-height: 1.4; }
+.modal-download-btn { width: 100%; background: #3498db; color: white; border: 3px solid #000; padding: 12px; border-radius: 10px; font-weight: bold; margin-top: 15px; font-size: 14px;}
+.fixed-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url("rabah.jpg") no-repeat center top; background-size: cover; z-index: -1; }
+
+/* ⚠️ تنبيه عدم الاتصال بالإنترنت ⚠️ */
+#no-internet {
+    display: none; /* مخفي في البداية */
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #0f2027; /* نفس لون الـ Splash عندك */
+    z-index: 10000; /* فوق كل شيء */
+    flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; color: white;
+}
+
+.offline-box {
+    border: 4px solid #3498db; border-radius: 20px;
+    padding: 30px; background: #2a2a2a; width: 80%;
+}
+
+.offline-icon { font-size: 50px; margin-bottom: 15px; }
+
+/* تنسيق نافذة الإرشادات */
+.mc-popup-overlay {
+    display: none; position: fixed; top: 0; left: 0; 
+    width: 100%; height: 100%; background: rgba(0,0,0,0.8); 
+    z-index: 5000; justify-content: center; align-items: center;
+}
+.mc-popup-box {
+    background: #c6c6c6; border: 4px solid #000; width: 85%; max-width: 350px;
+    padding: 20px; position: relative; box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+    text-align: right; color: #333;
+}
+.mc-popup-title { border-bottom: 3px solid #000; padding-bottom: 10px; margin-top: 0; font-size: 18px; }
+.mc-popup-content { margin: 15px 0; line-height: 1.6; font-weight: bold; }
+.mc-close-x {
+    position: absolute; top: 5px; left: 10px; /* جهة اليسار لأن التطبيق عربي */
+    font-size: 30px; cursor: pointer; color: #ff5555; font-weight: bold;
+}
+
+/* 💎 شريط التمرير الدايموند المخصص 💎 */
+#custom-scrollbar-bg {
+    position: fixed;
+    right: 4px; /* ملتصق باليمين */
+    top: 250px; /* يبدأ من بداية منطقة المودات */
+    bottom: 20px;
+    width: 6px;
+    background: rgba(0, 0, 0, 0.2); /* خلفية باهتة للمسار */
+    border-radius: 10px;
+    z-index: 1000;
+    opacity: 0; /* مخفي في البداية */
+    transition: opacity 0.3s;
+}
+
+#custom-scrollbar-thumb {
+    width: 100%;
+    height: 50px; /* طول المؤشر */
+    background: #00e5ff; /* لون دايموند */
+    border: 2px solid #000;
+    border-radius: 10px;
+    box-shadow: 0 0 8px #00e5ff;
+    position: absolute;
+    top: 0;
+}
+
+/* --- زر الموسيقى المضبط ليكون داخل الشاشة تماماً --- */
+.music-btn.off, .music-btn.on {
+    /* 1. سر الحل: اجعل العرض محسوباً بدقة مع الحواف */
+    width: calc(100% - 10px) !important; 
+    box-sizing: border-box !important; 
+    margin: 15px auto !important; /* التوسط التلقائي */
+    
+    /* 2. توحيد الارتفاع مع بقية الأزرار (تقليل البادينج قليلاً) */
+    padding: 12px 10px !important; 
+    
+    /* 3. الحدود والظل (نفس بقية الأزرار بالملي) */
+    border: 3px solid #000 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 0px #000 !important;
+    
+    /* 4. التموضع */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-weight: 900 !important;
+    font-size: 15px !important;
+    cursor: pointer !important;
+    transition: 0.1s !important;
+}
+
+/* لون الحالة: متوقفة (أحمر) */
+.music-btn.off {
+    background-color: #ff4757 !important;
+    color: white !important;
+}
+
+/* لون الحالة: تعمل (أخضر) */
+.music-btn.on {
+    background-color: #2ecc71 !important;
+    color: #000 !important;
+    transform: translateY(4px) !important;
+    box-shadow: 0 2px 0px #000 !important;
+}
+
+/* =======================================================
+   💎 الصبورة الخشبية الفخمة جداً (Minecraft Wooden Blackboard) 💎
+   ======================================================= */
+
+.command-blackboard {
+    grid-column: span 2; /* تأخذ كامل العرض */
+    background: #4a2c11; /* لون خشب بني غامق */
+    
+    /* حواف خشبية خشنة واحترافية (pixel-art style) */
+    border: 8px solid;
+    border-image: repeating-linear-gradient(45deg, #38210b 0, #38210b 4px, #5d3a1a 4px, #5d3a1a 8px) 8;
+    
+    border-radius: 10px; /* انحناء بسيط مناسب لماين كرافت */
+    margin: 15px auto;
+    width: 95%; /* مساحة صغيرة من الجوانب لضمان التوسط */
+    max-width: 600px; /* لتبدو فخمة حتى على الأجهزة الأكبر */
+    
+    display: flex;
+    flex-direction: column;
+    
+    /* ظل خلفي خارجي فخم لبروز الصبورة */
+    box-shadow: 0 10px 0px #000, 0 15px 30px rgba(0,0,0,0.7);
+    
+    /* ظل داخلي لجعلها تبدو كأنها منحوتة للداخل */
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8), inset 0 0 50px rgba(0,0,0,0.5);
+    
+    overflow: hidden; /* لمنع أي شيء من الخروج */
+    
+    transition: 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.command-blackboard:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 0px #000, 0 20px 40px rgba(0,0,0,0.8);
+}
+
+/* 🔵 رأس الصبورة (Wooden Planks style) 🔵 */
+.blackboard-header {
+    background: url('grass_block.png') repeat-x bottom left; /* تأثير حشيش بسيط أسفل العنوان */
+    background-size: 20px auto;
+    background-color: #3e240c; /* لون أغمق قليلاً */
+    padding: 15px 10px;
+    text-align: center;
+    border-bottom: 5px solid #000;
+    
+    font-weight: 900;
+    font-size: 18px;
+    color: #00e5ff; /* لون دايموند فخم */
+    
+    /* تأثير ظل نصي احترافي (Minecraft style) */
+    text-shadow: 3px 3px 0px #000, 0 0 10px rgba(0,229,255,0.5);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 🟢 جسم الصبورة (النص والكوماندات) 🟢 */
+.blackboard-body {
+    padding: 20px;
+    max-height: 400px; /* سكرول لو الكوماندات كثيرة */
+    overflow-y: auto;
+    direction: ltr; /* الأوامر من اليسار لليمين */
+    
+    /* ستايل شريط التمرير الداخلي (ScrollBar) ليتناسب مع التصميم */
+    scrollbar-width: thin;
+    scrollbar-color: #00e5ff #2a2a2a;
+}
+
+.blackboard-body::-webkit-scrollbar { width: 6px; }
+.blackboard-body::-webkit-scrollbar-thumb { background-color: #00e5ff; border-radius: 10px; border: 1px solid #000; }
+.blackboard-body::-webkit-scrollbar-track { background: transparent; }
+
+/* 📜 النص البرمجي للأوامر (Monospace & Pixelated) 📜 */
+.blackboard-body pre {
+    color: #2ecc71; /* لون أخضر ماين كرافتي للأوامر */
+    font-family: 'Courier New', Courier, monospace; /* خط monospace للأوامر */
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-wrap; /* للحفاظ على تنسيق الأسطر */
+    margin: 0;
+    font-weight: bold;
+    
+    /* تأثير نحت النص في الخشب */
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.1), 1px 1px 3px rgba(0,0,0,0.5);
+    word-break: break-all;
+}
+
+/* 🔴 أسفل الصبورة (زر النسخ) 🔴 */
+.blackboard-footer {
+    border-top: 5px solid #000;
+    overflow: hidden;
+}
+
+/* ✨ زر نسخ الأوامر الفخم جداً (Diamond Button) ✨ */
+.copy-all-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #2980b9; /* لون أزرق قاعدي */
+    color: white;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    
+    /* تأثير زر لماين كرافت */
+    box-shadow: inset -5px -5px 0px rgba(0,0,0,0.3);
+    
+    /* تأثير الدايموند الفخم */
+    transition: 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    
+    text-shadow: 2px 2px 0px #000;
+}
+
+/* تأثيرات الزر عند التفاعل */
+.copy-all-btn:hover {
+    background-color: #3498db; /* يفتح اللون قليلاً */
+    background-image: linear-gradient(135deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
+    background-size: 10px 10px;
+}
+
+.copy-all-btn:active {
+    background-color: #2ecc71; /* يتحول للأخضر عند الضغط */
+    box-shadow: inset 5px 5px 0px rgba(0,0,0,0.3);
+    transform: translateY(2px);
+}
+
+.mc-toast {
+    position: fixed;
+    bottom: -100px; /* مخفي في البداية */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #3e240c; /* خشب غامق */
+    border: 4px solid #00e5ff; /* إطار دايموند */
+    padding: 12px 25px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10000;
+    box-shadow: 0 8px 0px #000, 0 10px 20px rgba(0,0,0,0.5);
+    transition: bottom 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.mc-toast.show {
+    bottom: 30px; /* يرتفع للأعلى عند النسخ */
+}
+
+.toast-icon { font-size: 20px; }
+.toast-text {
+    color: #00e5ff;
+    font-weight: bold;
+    text-shadow: 2px 2px 0px #000;
+    font-size: 15px;
+} 
+
+/* لون الكوماندات الأساسي أخضر */
+.blackboard-body pre {
+    color: #2ecc71; 
+    font-weight: bold;
+}
+
+/* لون الشرح البرتقالي الفخم */
+.orange-text {
+    color: #f39c12; /* برتقالي احترافي */
+    display: block;
+    margin-top: 10px;
+    text-shadow: 2px 2px 0px #000; /* ظل أسود لبروز اللون */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* خلفية متدرجة فخمة ومريحة للعين */
+    background: linear-gradient(135deg, #1e1e2f 0%, #2d3436 100%);
+    background-attachment: fixed;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* إزالة صورة البلوكات القديمة إذا كانت موجودة في fixed-background */
+.fixed-background {
+    display: none; 
+}
+
+
+/* 1. تأثير اللمعان (Shine Effect) */
+.mod-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.mod-box::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(30deg);
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.mod-box:hover::after {
+    left: 120%;
+    transition: 0.7s;
+}
+
+/* 2. شارة التريند (Trending Badge) */
+.trending-badge {
+    position: absolute;
+    top: 10px;
+    right: -30px;
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    color: white;
+    padding: 5px 35px;
+    font-size: 10px;
+    font-weight: bold;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 10px rgba(255, 75, 43, 0.4);
+    z-index: 10;
+}
+
+/* 3. أنيميشن الدخول الناعم */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mod-box {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+/* تأخير الظهور لكل كرت ليعطي شكل تتابعي */
+.mod-box:nth-child(1) { animation-delay: 0.1s; }
+.mod-box:nth-child(2) { animation-delay: 0.2s; }
+.mod-box:nth-child(3) { animation-delay: 0.3s; }
+.mod-box:nth-child(4) { animation-delay: 0.4s; }
+
+/* 1. تأثير الضغط المرن لجميع الأزرار والمودات */
+.mod-box, .tab, .download-btn, .mc-btn {
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mod-box:active, .tab:active, .download-btn:active {
+    transform: scale(0.92); /* ضغطة خفيفة للداخل */
+}
+
+/* 2. زر الرجوع للأعلى (Diamond Up Button) */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background: #00e5ff;
+    border: 3px solid #000;
+    border-radius: 12px;
+    display: none; /* يظهر بالجافا سكربت */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 5px 0px #000;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+/* 3. تأثير الوميض الهادئ للعناوين (Glowing Text) */
+.main-title {
+    animation: titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.2)); }
+    to { filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.6)); }
+}
+
+/* --- الزر الذهبي الأسطوري المصغر (Legendary Gold Btn Small) --- */
+.legendary-gold-btn {
+    position: absolute; 
+    right: 12px; /* تقريب المسافة من الحافة */
+    top: 12px; 
+    width: 50px; /* الحجم الجديد المصغر */
+    height: 50px;
+    cursor: pointer;
+    z-index: 105;
+    transition: 0.1s ease-out;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* جسم الزر */
+.gold-btn-content {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 50%, #e67e22 100%);
+    border: 3px solid #000; /* تقليل سمك الإطار ليناسب الحجم */
+    border-radius: 12px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-sizing: border-box;
+    text-shadow: 1.5px 1.5px 0px #000;
+    z-index: 2;
+}
+
+/* الأيقونة والنص بحجم أصغر */
+.gold-icon { font-size: 16px; margin-bottom: 0px; }
+.gold-text { font-size: 8px; font-weight: 900; color: #fff; letter-spacing: 0.5px; }
+
+/* الظل الخلفي */
+.gold-btn-shadow {
+    position: absolute;
+    bottom: -4px; /* تقليل البروز ليناسب الحجم */
+    left: 3px;
+    width: calc(100% - 6px); height: calc(100% - 6px);
+    background: #c0392b;
+    border: 3px solid #000;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+/* تأثير الضغط */
+.legendary-gold-btn:active .gold-btn-content {
+    transform: translateY(3px);
+}
+.legendary-gold-btn:active .gold-btn-shadow {
+    bottom: -1px;
+}
+
+/* الأوفرلاي الرئيسي */
+.royal-board-overlay {
+    position: fixed; top: 0; right: -100%; width: 100%; height: 100%;
+    background: #000; /* أسود ملكي صامت */
+    z-index: 5000; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; flex-direction: column;
+}
+.royal-board-overlay.open { right: 0; }
+
+/* الهيدر الذهبي */
+.royal-header {
+    background: #D4AF37; padding: 30px 20px; text-align: center;
+    border-bottom: 6px solid #000; position: relative;
+}
+.royal-title { color: #000; font-size: 24px; font-weight: 900; margin: 0; text-transform: uppercase; }
+.royal-line { width: 80px; height: 5px; background: #000; margin: 10px auto; border-radius: 10px; }
+
+.close-circle {
+    position: absolute; top: 20px; left: 20px;
+    width: 35px; height: 35px; background: #000; color: #fff;
+    border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    font-weight: bold; cursor: pointer; border: 2px solid #fff;
+}
+
+/* محتوى البطاقات */
+.royal-content { padding: 20px; overflow-y: auto; flex-grow: 1; }
+
+/* الكرت الفخم */
+.legend-card {
+    background: #151515; border: 3px solid #D4AF37;
+    border-radius: 15px; margin-bottom: 20px; padding: 15px;
+    display: flex; align-items: center; 
+    box-shadow: 6px 6px 0px #000; /* ظل حاد يعطي فخامة */
+    animation: slideIn 0.5s ease forwards; opacity: 0;
+}
+
+/* أنيميشن الدخول التتابعي */
+@keyframes slideIn {
+    from { transform: translateX(50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.legend-card:nth-child(1) { animation-delay: 0.1s; }
+.legend-card:nth-child(2) { animation-delay: 0.2s; }
+.legend-card:nth-child(3) { animation-delay: 0.3s; }
+
+.avatar-box { position: relative; margin-right: 15px; }
+.legend-img { width: 70px; height: 70px; border-radius: 50%; border: 3px solid #000; object-fit: cover; }
+
+.rank-tag {
+    position: absolute; bottom: -5px; right: -5px;
+    background: #D4AF37; color: #000; font-weight: 900;
+    padding: 2px 8px; border-radius: 8px; border: 2px solid #000; font-size: 12px;
+}
+
+.legend-info { flex-grow: 1; text-align: right; padding-right: 10px; }
+.name { display: block; color: #D4AF37; font-size: 18px; font-weight: 900; }
+.tag { color: #fff; font-size: 11px; font-weight: bold; opacity: 0.8; }
+
+/* زر المتابعة الملكي */
+.royal-btn {
+    background: #D4AF37; color: #000; padding: 10px 18px;
+    border-radius: 8px; text-decoration: none; font-weight: 900;
+    font-size: 13px; border: 2px solid #000; box-shadow: 2px 2px 0px #000;
+}
+.royal-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* تمييز المركز الأول باللون الذهبي المشع */
+.rank-1 { background: #1e1b10; border-width: 4px; }
+
+
+.legend-info {
+    flex-grow: 1; 
+    text-align: right; 
+    padding-right: 15px;
+    pointer-events: none; /* هذا يخلي اللمس يمر من خلال النص ويصل للزر */
+}
+
+.royal-btn {
+    pointer-events: auto; /* هذا يضمن أن الزر يظل قابلاً للمس */
+    position: relative;
+    z-index: 10; /* يرفع الزر فوق كل شيء */
+} 
